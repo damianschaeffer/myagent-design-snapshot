@@ -1,0 +1,645 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Prevent horizontal overflow on mobile from decorative elements */
+html {
+  overflow-x: hidden;
+}
+
+/* Bottom padding to compensate for sticky footer CTA bar */
+@media (max-width: 1023px) {
+  main, [role="main"], .main-content {
+    padding-bottom: 64px;
+  }
+}
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 220 20% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 15%;
+
+    --primary: 210 100% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 200 100% 45%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 10% 40%;
+
+    --accent: 210 100% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Semantic status colors */
+    --success: 145 80% 36%;
+    --success-foreground: 0 0% 100%;
+
+    /* Premium highlight (gold) */
+    --gold: 45 93% 47%;
+    --gold-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 210 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* RGB values for use in rgba() */
+    --primary-rgb: 0, 122, 255;
+
+    /* Glass-morphism colors - white with subtle shadows */
+    --glass-bg: 0 0% 100%;
+    --glass-border: 220 13% 91%;
+    
+    /* Gradient colors */
+    --gradient-start: 210 100% 50%;
+    --gradient-end: 200 100% 45%;
+    --gradient-glow: 210 100% 65%;
+
+    /* Gemini-inspired vibrant palette */
+    --gemini-red: 0 100% 50%;
+    --gemini-orange: 30 100% 50%;
+    --gemini-yellow: 50 100% 50%;
+    --gemini-green: 145 100% 45%;
+    --gemini-cyan: 180 100% 45%;
+    --gemini-blue: 200 100% 50%;
+
+    /* Enhanced shadows for light mode - stronger contrast */
+    --shadow-sm: 0 1px 3px hsla(220, 20%, 20%, 0.08), 0 1px 2px hsla(220, 20%, 20%, 0.06);
+    --shadow-md: 0 4px 6px hsla(220, 20%, 20%, 0.07), 0 2px 4px hsla(220, 20%, 20%, 0.06);
+    --shadow-lg: 0 10px 25px hsla(220, 20%, 20%, 0.1), 0 4px 10px hsla(220, 20%, 20%, 0.05);
+    --shadow-xl: 0 20px 40px hsla(220, 20%, 20%, 0.12), 0 8px 16px hsla(220, 20%, 20%, 0.08);
+    --shadow-glow: 0 0 40px hsla(210, 100%, 50%, 0.15);
+    --shadow-card: 0 2px 8px hsla(220, 20%, 20%, 0.08), 0 4px 16px hsla(220, 20%, 20%, 0.04);
+
+    /* Transitions */
+    --transition-base: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* Human text glow for light mode - base state */
+    --human-glow: 0 0 30px rgba(0, 122, 255, 0.125), 0 0 60px rgba(0, 122, 255, 0.075);
+    
+    /* Agent rainbow colors for Human glow animation */
+    --glow-blue: 0, 153, 255;
+    --glow-violet: 138, 43, 226;
+    --glow-emerald: 16, 185, 129;
+    --glow-orange: 255, 170, 0;
+    --glow-red: 255, 51, 51;
+    --glow-cyan: 0, 255, 255;
+  }
+
+  .dark {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+
+    --card: 0 0% 5%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 0 0% 5%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 210 100% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 200 100% 50%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 0% 10%;
+    --muted-foreground: 0 0% 60%;
+
+    --accent: 210 100% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Semantic status colors */
+    --success: 145 85% 50%;
+    --success-foreground: 0 0% 100%;
+
+    /* Premium highlight (gold) */
+    --gold: 45 93% 55%;
+    --gold-foreground: 0 0% 100%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 210 100% 55%;
+
+    /* RGB values for use in rgba() - matches primary 210 100% 55% */
+    --primary-rgb: 26, 140, 255;
+
+    /* Glass-morphism colors for dark mode */
+    --glass-bg: 0 0% 5%;
+    --glass-border: 0 0% 20%;
+    
+    /* Shadows for dark mode - using consistent 210 hue */
+    --shadow-sm: 0 2px 8px hsla(210, 100%, 55%, 0.15);
+    --shadow-md: 0 4px 16px hsla(210, 100%, 55%, 0.25);
+    --shadow-lg: 0 8px 32px hsla(210, 100%, 55%, 0.35);
+    --shadow-glow: 0 0 40px hsla(210, 100%, 65%, 0.4);
+    
+    /* Human text glow for dark mode - base state - using consistent primary blue */
+    --human-glow: 0 0 30px rgba(26, 140, 255, 0.175), 0 0 60px rgba(26, 140, 255, 0.1);
+    
+    /* Agent rainbow colors for Human glow animation (brighter for dark mode) */
+    --glow-blue: 0, 153, 255;
+    --glow-violet: 167, 139, 250;
+    --glow-emerald: 52, 211, 153;
+    --glow-orange: 255, 170, 0;
+    --glow-red: 255, 107, 107;
+    --glow-cyan: 34, 211, 238;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  /* Prevent iOS/Android zoom on input focus */
+  input, textarea, select {
+    font-size: 16px !important;
+  }
+
+  body {
+    @apply bg-background text-foreground font-poppins;
+  }
+  
+  /* Light mode: clean white background with subtle texture */
+  :root body {
+    background: 
+      radial-gradient(ellipse 80% 50% at 50% -20%, hsla(210, 100%, 50%, 0.03) 0%, transparent 50%),
+      linear-gradient(180deg, hsl(0, 0%, 100%) 0%, hsl(220, 14%, 98%) 100%);
+    background-attachment: fixed;
+  }
+  
+  /* Dark mode: rich gradient background */
+  .dark body {
+    background: linear-gradient(135deg, hsl(var(--background)) 0%, hsl(var(--muted)) 100%);
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white dark:bg-white/5 backdrop-blur-xl border border-border dark:border-white/10;
+    box-shadow: var(--shadow-card);
+  }
+  
+  .glass-card:hover {
+    box-shadow: var(--shadow-lg);
+  }
+
+  .glass-input {
+    @apply bg-white dark:bg-white/5 backdrop-blur-sm border border-border dark:border-white/10;
+  }
+
+  .gradient-primary {
+    background: linear-gradient(135deg, hsl(var(--gradient-start)) 0%, hsl(var(--gradient-end)) 100%);
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, hsl(var(--gradient-start)) 0%, hsl(var(--gradient-end)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .btn-gradient {
+    @apply gradient-primary text-white font-medium;
+    box-shadow: var(--shadow-glow);
+    transition: var(--transition-base);
+  }
+
+  .btn-gradient:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 50px hsla(210, 100%, 65%, 0.5);
+  }
+
+  /* Hero CTA breathing pulse animation */
+  .btn-gradient-pulse {
+    animation: btn-breathe 3s ease-in-out infinite;
+  }
+
+  @keyframes btn-breathe {
+    0%, 100% {
+      box-shadow: 0 0 20px hsla(210, 100%, 55%, 0.3), 0 0 40px hsla(210, 100%, 55%, 0.15);
+      transform: scale(1);
+    }
+    50% {
+      box-shadow: 0 0 30px hsla(210, 100%, 60%, 0.5), 0 0 60px hsla(210, 100%, 55%, 0.25);
+      transform: scale(1.02);
+    }
+  }
+
+  .btn-gradient-pulse:hover {
+    animation: none;
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 0 50px hsla(210, 100%, 65%, 0.5);
+  }
+
+  .glow-effect {
+    box-shadow: var(--shadow-glow);
+  }
+
+  /* Performant CSS animation for call button glow - replaces Framer infinite animations */
+  .animate-pulse-glow {
+    animation: pulse-glow 4s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.7;
+      transform: scale(1.15);
+    }
+  }
+
+  /* Gentle bounce animation for floating buttons */
+  .animate-bounce-gentle {
+    animation: bounce-gentle 2s ease-in-out infinite;
+  }
+
+  @keyframes bounce-gentle {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  /* Pulse glow button - CSS-based animation */
+  .pulse-glow-button {
+    animation: pulse-glow-btn 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow-btn {
+    0%, 100% {
+      transform: scale(1);
+      box-shadow: 0 0 8px var(--glow-color, hsl(var(--primary) / 0.6));
+    }
+    50% {
+      transform: scale(1.05);
+      box-shadow: 0 0 14px var(--glow-color, hsl(var(--primary) / 0.8));
+    }
+  }
+
+  /* Human glow animation - single primary color pulse matching avatar */
+  .human-rainbow-glow {
+    animation: human-pulse 3s ease-in-out infinite;
+  }
+
+  @keyframes human-pulse {
+    0%, 100% {
+      text-shadow: 
+        0 0 30px rgba(var(--primary-rgb), 0.15),
+        0 0 60px rgba(var(--primary-rgb), 0.075);
+    }
+    50% {
+      text-shadow: 
+        0 0 60px rgba(var(--primary-rgb), 0.25),
+        0 0 90px rgba(var(--primary-rgb), 0.125);
+    }
+  }
+
+  /* MyLife hero "your whole life" subtle glow */
+  .mylife-glow {
+    animation: mylife-pulse 4s ease-in-out infinite;
+    background: linear-gradient(90deg, hsl(var(--primary)), hsl(270 80% 65%), hsl(var(--primary)));
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: mylife-gradient 6s ease-in-out infinite, mylife-pulse 4s ease-in-out infinite;
+  }
+
+  @keyframes mylife-gradient {
+    0%, 100% { background-position: 0% center; }
+    50% { background-position: 100% center; }
+  }
+
+  @keyframes mylife-pulse {
+    0%, 100% {
+      filter: brightness(1) drop-shadow(0 0 8px rgba(var(--primary-rgb), 0.2));
+    }
+    50% {
+      filter: brightness(1.15) drop-shadow(0 0 16px rgba(var(--primary-rgb), 0.35));
+    }
+  }
+
+  /* Smooth hue rotation for brand "My" text - elegant color wheel transition */
+  .animate-hue-rotate {
+    color: hsl(var(--primary));
+    animation: smooth-hue-rotate 20s linear infinite;
+    text-shadow: 0 0 20px currentColor;
+  }
+
+  @keyframes smooth-hue-rotate {
+    0% {
+      color: hsl(var(--primary));  /* Primary Blue - start */
+      text-shadow: 0 0 20px hsla(var(--primary), 0.5);
+    }
+    42% {
+      color: hsl(var(--primary));  /* Primary Blue - hold */
+      text-shadow: 0 0 20px hsla(var(--primary), 0.5);
+    }
+    46% {
+      color: hsl(245, 80%, 62%);   /* Blue-Purple */
+      text-shadow: 0 0 20px hsla(245, 80%, 62%, 0.5);
+    }
+    50% {
+      color: hsl(280, 85%, 60%);   /* Purple */
+      text-shadow: 0 0 20px hsla(280, 85%, 60%, 0.5);
+    }
+    54% {
+      color: hsl(305, 85%, 58%);   /* Purple-Pink */
+      text-shadow: 0 0 20px hsla(305, 85%, 58%, 0.5);
+    }
+    58% {
+      color: hsl(330, 90%, 60%);   /* Pink/Magenta */
+      text-shadow: 0 0 20px hsla(330, 90%, 60%, 0.5);
+    }
+    62% {
+      color: hsl(350, 88%, 58%);   /* Pink-Red */
+      text-shadow: 0 0 20px hsla(350, 88%, 58%, 0.5);
+    }
+    66% {
+      color: hsl(0, 85%, 55%);     /* Red */
+      text-shadow: 0 0 20px hsla(0, 85%, 55%, 0.5);
+    }
+    70% {
+      color: hsl(15, 95%, 55%);    /* Red-Orange */
+      text-shadow: 0 0 20px hsla(15, 95%, 55%, 0.5);
+    }
+    74% {
+      color: hsl(30, 100%, 55%);   /* Orange */
+      text-shadow: 0 0 20px hsla(30, 100%, 55%, 0.5);
+    }
+    78% {
+      color: hsl(75, 85%, 48%);    /* Yellow-Green */
+      text-shadow: 0 0 20px hsla(75, 85%, 48%, 0.5);
+    }
+    82% {
+      color: hsl(145, 85%, 50%);   /* Green */
+      text-shadow: 0 0 20px hsla(145, 85%, 50%, 0.5);
+    }
+    86% {
+      color: hsl(165, 90%, 48%);   /* Green-Cyan */
+      text-shadow: 0 0 20px hsla(165, 90%, 48%, 0.5);
+    }
+    90% {
+      color: hsl(180, 100%, 50%);  /* Cyan */
+      text-shadow: 0 0 20px hsla(180, 100%, 50%, 0.5);
+    }
+    95% {
+      color: hsl(195, 100%, 52%);  /* Cyan-Blue */
+      text-shadow: 0 0 20px hsla(195, 100%, 52%, 0.5);
+    }
+    100% {
+      color: hsl(var(--primary));  /* Primary Blue - end */
+      text-shadow: 0 0 20px hsla(var(--primary), 0.5);
+    }
+  }
+
+  /* Smooth hue rotation for background - inverse pill style */
+  .animate-hue-rotate-bg {
+    background-color: hsl(var(--primary));
+    animation: smooth-hue-rotate-bg 20s linear infinite;
+  }
+
+  @keyframes smooth-hue-rotate-bg {
+    0% {
+      background-color: hsl(var(--primary));
+    }
+    42% {
+      background-color: hsl(var(--primary));
+    }
+    46% {
+      background-color: hsl(245, 80%, 62%);
+    }
+    50% {
+      background-color: hsl(280, 85%, 60%);
+    }
+    54% {
+      background-color: hsl(305, 85%, 58%);
+    }
+    58% {
+      background-color: hsl(330, 90%, 60%);
+    }
+    62% {
+      background-color: hsl(350, 88%, 58%);
+    }
+    66% {
+      background-color: hsl(0, 85%, 55%);
+    }
+    70% {
+      background-color: hsl(15, 95%, 55%);
+    }
+    74% {
+      background-color: hsl(30, 100%, 55%);
+    }
+    78% {
+      background-color: hsl(75, 85%, 48%);
+    }
+    82% {
+      background-color: hsl(145, 85%, 50%);
+    }
+    86% {
+      background-color: hsl(165, 90%, 48%);
+    }
+    90% {
+      background-color: hsl(180, 100%, 50%);
+    }
+    95% {
+      background-color: hsl(195, 100%, 52%);
+    }
+    100% {
+      background-color: hsl(var(--primary));
+    }
+  }
+
+  /* Configurator slide-up animation - dramatic magical reveal */
+  @keyframes slideUpConfigurator {
+    0% {
+      transform: translateY(120%) scale(0.8) rotateX(10deg);
+      opacity: 0;
+      filter: blur(20px) brightness(1.5);
+      box-shadow: 0 0 0 transparent;
+    }
+    20% {
+      transform: translateY(60%) scale(0.9) rotateX(5deg);
+      opacity: 0.3;
+      filter: blur(12px) brightness(1.3);
+    }
+    50% {
+      transform: translateY(10%) scale(1.02) rotateX(-2deg);
+      opacity: 0.8;
+      filter: blur(4px) brightness(1.1);
+    }
+    70% {
+      transform: translateY(-8%) scale(1.03) rotateX(0deg);
+      opacity: 0.95;
+      filter: blur(0) brightness(1.05);
+    }
+    85% {
+      transform: translateY(3%) scale(0.99);
+      opacity: 1;
+      filter: blur(0) brightness(1);
+    }
+    92% {
+      transform: translateY(-1%) scale(1.005);
+    }
+    100% {
+      transform: translateY(0) scale(1) rotateX(0deg);
+      opacity: 1;
+      filter: blur(0) brightness(1);
+    }
+  }
+
+  /* Glow pulse for configurator appearance */
+  @keyframes configuratorGlow {
+    0% {
+      box-shadow: 0 -20px 60px rgba(139, 92, 246, 0), 0 0 0 rgba(139, 92, 246, 0);
+    }
+    30% {
+      box-shadow: 0 -40px 100px rgba(139, 92, 246, 0.4), 0 0 80px rgba(139, 92, 246, 0.3);
+    }
+    60% {
+      box-shadow: 0 -30px 80px rgba(139, 92, 246, 0.3), 0 0 60px rgba(139, 92, 246, 0.2);
+    }
+    100% {
+      box-shadow: 0 -8px 40px rgba(139, 92, 246, 0.15), 0 -2px 10px rgba(0, 0, 0, 0.1);
+    }
+  }
+
+  .configurator-magical-entrance {
+    animation: 
+      slideUpConfigurator 1.4s cubic-bezier(0.22, 1, 0.36, 1),
+      configuratorGlow 1.6s ease-out;
+    transform-origin: bottom center;
+    perspective: 1000px;
+  }
+
+  /* Section fade-in animation for scroll reveals */
+  .section-fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: sectionFadeIn 0.6s ease-out forwards;
+    animation-play-state: paused;
+  }
+
+  .section-fade-in.in-view {
+    animation-play-state: running;
+  }
+
+  @keyframes sectionFadeIn {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Scroll snap container for smooth section navigation */
+  .scroll-snap-container {
+    scroll-snap-type: y proximity;
+    scroll-behavior: smooth;
+  }
+
+  .scroll-snap-section {
+    scroll-snap-align: start;
+    scroll-snap-stop: normal;
+  }
+
+  /* Subtle section entrance for viewport detection */
+  .section-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+  }
+
+  .section-reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Pulse ring animation for connected state */
+  @keyframes pulseRing {
+    0%, 100% {
+      transform: scale(1);
+      opacity: 0.8;
+    }
+    50% {
+      transform: scale(1.3);
+      opacity: 0;
+    }
+  }
+
+  .animate-pulse-ring {
+    animation: pulseRing 2s ease-in-out infinite;
+  }
+
+
+
+  /* Smart call button glow pulse - CSS-based for performance */
+  @keyframes pulseGlow {
+    0%, 100% {
+      filter: brightness(1) drop-shadow(0 0 8px var(--glow-color, #00D4FF));
+    }
+    50% {
+      filter: brightness(1.1) drop-shadow(0 0 20px var(--glow-color, #00D4FF));
+    }
+  }
+
+  .animate-pulse-glow {
+    animation: pulseGlow 2.5s ease-in-out infinite;
+  }
+
+  @keyframes guidedTargetPulse {
+    0%, 100% {
+      box-shadow: 0 0 0 0px hsl(var(--primary) / 0.5), 0 0 8px 2px hsl(var(--primary) / 0.3);
+    }
+    50% {
+      box-shadow: 0 0 0 6px hsl(var(--primary) / 0), 0 0 16px 4px hsl(var(--primary) / 0.1);
+    }
+  }
+
+  .guided-target-pulse {
+    animation: guidedTargetPulse 2.5s ease-in-out infinite;
+    z-index: 10;
+    position: relative;
+  }
+
+  /* ─── MyLife Landing Page Animations ─── */
+  @keyframes slideInRight {
+    from { opacity: 0; transform: translateX(40px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+}

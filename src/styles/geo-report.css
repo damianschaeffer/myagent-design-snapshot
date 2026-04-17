@@ -1,0 +1,327 @@
+/* Full 3-Page Intelligence Report — visual language mirrors the v9 email
+   (docs/prospect-engine/EMAIL-V9-NATYV-AI-CANONICAL.html). Click the
+   "Save as PDF / Print" toolbar button to export via browser print. */
+
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap");
+
+.v9-report {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  font-family: "Poppins", Arial, sans-serif;
+  color: #0f172a;
+  min-height: 100vh;
+}
+
+.geo-report-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  font-family: "Poppins", Arial, sans-serif;
+  color: #475569;
+  font-size: 15px;
+  background: #ffffff;
+}
+
+.v9-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 12px 24px;
+  text-align: right;
+}
+
+.v9-toolbar button {
+  background: #2979ff;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 22px;
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: -0.01em;
+}
+
+.v9-toolbar button:hover { background: #1d6be8; }
+
+.v9-page {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 32px 32px 48px;
+  background: #ffffff;
+}
+
+/* HEADER — MyAgent logo + date row (matches v9 email) */
+.v9-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0 20px;
+}
+
+.v9-logo {
+  display: flex;
+  align-items: center;
+}
+
+.v9-logo-mark {
+  width: 32px;
+  height: 32px;
+  background: #2979ff;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 8px;
+}
+
+.v9-logo-mark-sm {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  padding: 2px;
+  box-sizing: border-box;
+  margin-right: 6px;
+}
+
+.v9-logo-text {
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.v9-date {
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 11px;
+  color: #475569;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* TITLE + SUBTITLE */
+.v9-title {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 32px;
+  color: #0f172a;
+  margin: 16px 0 6px;
+}
+
+.v9-subtitle {
+  font-size: 13px;
+  color: #475569;
+  letter-spacing: 0.04em;
+  margin-bottom: 28px;
+}
+
+/* SCORE COMPARISON — inline red/green percentages, no boxes, no letters */
+.v9-score-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 16px 0 8px;
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.v9-score-current { color: #ef4444; }
+
+.v9-score-myagent {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+}
+
+.v9-score-sep {
+  color: #cbd5e1;
+  font-weight: 400;
+}
+
+/* BODY TEXT */
+.v9-body {
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 24px;
+  color: #1e293b;
+  margin: 12px 0 16px;
+}
+
+.v9-muted { color: #64748b; }
+
+/* SECTION HEADINGS */
+.v9-h2 {
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #2979ff;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin: 36px 0 12px;
+}
+
+/* 8-DIMENSION SCORING TABLE */
+.v9-dim-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.v9-dim-table td {
+  padding: 12px 18px;
+  border-bottom: 1px solid #e2e8f0;
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.v9-dim-table tr:last-child td { border-bottom: none; }
+
+.dim-label { color: #1e293b; }
+
+.dim-score {
+  color: #0f172a;
+  font-weight: 700;
+  text-align: right;
+}
+
+/* v9-STYLE CARD — blue left border, icon, bold title, description.
+   Matches finding-card markup from the v9 email exactly. */
+.v9-card {
+  display: flex;
+  gap: 14px;
+  padding: 18px 20px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-left: 3px solid #2979ff;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.v9-card-icon {
+  flex: 0 0 36px;
+  padding-top: 2px;
+}
+
+.v9-card-icon img {
+  display: block;
+  width: 24px;
+  height: 24px;
+  border: 0;
+}
+
+.v9-card-body {
+  flex: 1;
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 14px;
+  color: #1e293b;
+  line-height: 21px;
+}
+
+.v9-card-body strong {
+  color: #0f172a;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.v9-card-body div {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #475569;
+  line-height: 20px;
+}
+
+/* TRUST BADGES */
+.v9-trust {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px 20px;
+  padding: 24px 0 8px;
+  margin-top: 32px;
+  border-top: 1px solid #e2e8f0;
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 12px;
+  color: #475569;
+}
+
+/* FOOTER */
+.v9-footer {
+  margin-top: 16px;
+  padding-top: 16px;
+  text-align: center;
+}
+
+.v9-footer-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.v9-footer-tagline {
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 11px;
+  color: #475569;
+  line-height: 18px;
+}
+
+.v9-footer-tagline a {
+  color: #2979ff;
+  text-decoration: none;
+}
+
+.v9-footer-meta {
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 10px;
+  color: #64748b;
+  line-height: 16px;
+  margin-top: 6px;
+}
+
+/* PRINT — clean PDF export via Ctrl/Cmd+P */
+@media print {
+  @page {
+    size: letter;
+    margin: 0.5in;
+  }
+
+  body { background: #ffffff !important; }
+
+  .v9-report {
+    background: #ffffff;
+  }
+
+  .v9-page {
+    max-width: none;
+    padding: 0;
+    background: #ffffff;
+  }
+
+  .no-print { display: none !important; }
+
+  .v9-h2 { page-break-after: avoid; }
+
+  .v9-card,
+  .v9-dim-table {
+    page-break-inside: avoid;
+  }
+}
